@@ -93,6 +93,10 @@ El workflow `Quality` se ejecuta en cada push y pull request. Instala las depend
 
 En pull requests también se ejecuta GitHub Dependency Review para evaluar los cambios de dependencias y bloquear vulnerabilidades nuevas de severidad alta o crítica. Habilita Dependency graph en la configuración del repositorio para que la revisión esté disponible. La auditoría es una señal para revisar y actualizar dependencias deliberadamente, no una justificación para subir versiones al azar.
 
+## Documentación OpenAPI
+
+En desarrollo, Swagger UI está disponible en `/docs` y el documento OpenAPI en `/docs-json`. En otros entornos no se monta la interfaz. La documentación de cursos incluye los DTO y parámetros de consulta, los formatos de respuesta y errores, y los requisitos JWT Bearer en rutas protegidas. Mantén las anotaciones sincronizadas con los DTO, guards y filtro global al cambiar el contrato HTTP.
+
 ## Deployment
 
 When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.

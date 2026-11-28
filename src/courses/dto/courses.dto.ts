@@ -1,50 +1,74 @@
 import { Transform, Type } from 'class-transformer';
-import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, Min } from 'class-validator';
+import {
+  IsIn,
+  IsInt,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  Max,
+  Min,
+} from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateCourseDto {
-    @IsString()
-    @IsNotEmpty()
-    title: string;
+  @ApiProperty({ example: 'NestJS avanzado', minLength: 1 })
+  @IsString()
+  @IsNotEmpty()
+  title: string;
 
-    @IsIn(['beginner', 'intermediate', 'advanced'])
-    level: string;
+  @ApiProperty({
+    enum: ['beginner', 'intermediate', 'advanced'],
+    example: 'intermediate',
+  })
+  @IsIn(['beginner', 'intermediate', 'advanced'])
+  level: string;
 }
 
 export class UpdateCourseDto {
-    @IsOptional()
-    @IsString()
-    @IsNotEmpty()
-    title?: string;
+  @ApiPropertyOptional({ example: 'NestJS avanzado', minLength: 1 })
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  title?: string;
 
-    @IsOptional()
-    @IsIn(['beginner', 'intermediate', 'advanced'])
-    level?: string;
+  @ApiPropertyOptional({
+    enum: ['beginner', 'intermediate', 'advanced'],
+    example: 'advanced',
+  })
+  @IsOptional()
+  @IsIn(['beginner', 'intermediate', 'advanced'])
+  level?: string;
 }
 
 export class CoursesQueryDto {
-    @IsOptional()
-    @IsString()
-    level?: string;
+  @ApiPropertyOptional({ example: 'advanced' })
+  @IsOptional()
+  @IsString()
+  level?: string;
 
-    @IsOptional()
-    @Type(() => Number)
-    @IsInt()
-    @Min(1)
-    page = 1;
+  @ApiPropertyOptional({ type: Number, minimum: 1, default: 1 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  page = 1;
 
-    @IsOptional()
-    @Type(() => Number)
-    @IsInt()
-    @Min(1)
-    @Max(50)
-    limit = 10;
+  @ApiPropertyOptional({ type: Number, minimum: 1, maximum: 50, default: 10 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(50)
+  limit = 10;
 
-    @IsOptional()
-    @IsIn(['id', 'title', 'level'])
-    sortBy: 'id' | 'title' | 'level' = 'id';
+  @ApiPropertyOptional({ enum: ['id', 'title', 'level'], default: 'id' })
+  @IsOptional()
+  @IsIn(['id', 'title', 'level'])
+  sortBy: 'id' | 'title' | 'level' = 'id';
 
-    @IsOptional()
-    @Transform(({ value }) => String(value).toUpperCase())
-    @IsIn(['ASC', 'DESC'])
-    order: 'ASC' | 'DESC' = 'ASC';
+  @ApiPropertyOptional({ enum: ['ASC', 'DESC'], default: 'ASC' })
+  @IsOptional()
+  @Transform(({ value }) => String(value).toUpperCase())
+  @IsIn(['ASC', 'DESC'])
+  order: 'ASC' | 'DESC' = 'ASC';
 }

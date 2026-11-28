@@ -4,10 +4,12 @@ import { ConfigService } from '@nestjs/config';
 import { json, urlencoded } from 'express';
 import { AppModule } from './app.module.js';
 import { configureCors } from './config/cors.js';
+import { configureOpenApi } from './config/openapi.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bodyParser: false });
   const config = app.get(ConfigService);
+  configureOpenApi(app, config.getOrThrow<string>('NODE_ENV'));
   configureCors(
     app,
     config.getOrThrow<string>('CORS_ORIGINS').split(',').map((origin) => origin.trim()),

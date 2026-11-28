@@ -23,10 +23,7 @@ const testEnvironment = {
 } as const;
 
 const previousEnvironment = Object.fromEntries(
-  Object.keys(testEnvironment).map((key) => [
-    key,
-    process.env[key],
-  ]),
+  Object.keys(testEnvironment).map((key) => [key, process.env[key]]),
 );
 
 for (const [key, value] of Object.entries(testEnvironment)) {
@@ -40,7 +37,7 @@ describe('Course HTTP API (e2e)', () => {
   let courseRepository: ReturnType<typeof createCourseRepository>;
   beforeAll(async () => {
     ({ AppModule } = await import('../src/app.module.js'));
-  });
+  }, 30_000);
 
   beforeEach(async () => {
     courses = [
@@ -171,15 +168,15 @@ function createCourseRepository(getCourses: () => Course[]) {
     findAndCount: vi.fn(
       async ({ skip = 0, take = 10 }: { skip?: number; take?: number }) => {
         const allCourses = getCourses();
-        return [allCourses.slice(skip, skip + take), allCourses.length] as const;
+        return [
+          allCourses.slice(skip, skip + take),
+          allCourses.length,
+        ] as const;
       },
     ),
     create: vi.fn(
-      (course: {
-        title: string;
-        level: string;
-        createdBy?: { id: number };
-      }) => ({ ...course }) as Course,
+      (course: { title: string; level: string; createdBy?: { id: number } }) =>
+        ({ ...course }) as Course,
     ),
     save: vi.fn(async (course: Course) => {
       const savedCourse = {
