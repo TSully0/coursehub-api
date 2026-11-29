@@ -18,7 +18,7 @@ import { Throttle } from '@nestjs/throttler';
 
 type RequestWithUser = Request & { user: AuthenticatedUser };
 
-@Controller('auth')
+@Controller({ path: 'auth', version: '1' })
 export class AuthController {
     constructor(private readonly authService: AuthService) {}
 

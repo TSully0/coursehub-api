@@ -3,7 +3,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { EnrollmentsService } from './enrollments.service.js';
 import { CreateEnrollmentDto, EnrollmentsQueryDto } from './dto/enrollment.dto.js';
 
-@Controller('enrollments')
+@Controller({ path: 'enrollments', version: '1' })
 export class EnrollmentsController {
     constructor(private readonly enrollmentsService: EnrollmentsService) {}
 

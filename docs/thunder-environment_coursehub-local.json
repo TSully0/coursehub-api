@@ -1,0 +1,18 @@
+{
+    "clientName": "Thunder Client",
+    "environmentName": "coursehub-local",
+    "environmentId": "6cd180a2-cc64-492f-bdde-97520f901609",
+    "dateExported": "2026-11-29T00:52:19.591Z",
+    "version": "1.2",
+    "variables": [
+        {
+            "name": "baseUrl",
+            "value": "http://localhost:3000/v1"
+        },
+        {
+            "name": "token",
+            "value": ""
+        }
+    ],
+    "ref": "BcVA-hJJFfe2tc_deo0eg5Yy82KNrXkk_0Pnge4ViSrcmNiOVLoJaV7nXsOQ-a5O"
+}

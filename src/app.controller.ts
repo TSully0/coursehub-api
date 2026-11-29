@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, VERSION_NEUTRAL } from '@nestjs/common';
 import { AppService } from './app.service.js';
 import { WelcomeService } from './welcome.service.js';
 
@@ -11,7 +11,7 @@ export class WelcomeController {
     return this.welcomeService.getMessage();
 }}
 
-@Controller()
+@Controller({ path: '', version: VERSION_NEUTRAL })
 export class AppController {
   constructor (private readonly appService: AppService) {}
   @Get()

@@ -1,4 +1,4 @@
-import { INestApplication } from '@nestjs/common';
+import { INestApplication, VersioningType } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { CoursesController } from '../courses/courses.controller.js';
@@ -33,6 +33,7 @@ describe('OpenAPI setup', () => {
       .compile();
 
     app = module.createNestApplication();
+    app.enableVersioning({ type: VersioningType.URI });
     configureOpenApi(app, 'development');
     await app.init();
 
@@ -45,27 +46,28 @@ describe('OpenAPI setup', () => {
       title: 'CourseHub API',
       version: '1.0',
     });
+    expect(document.paths['/courses']).toBeUndefined();
     expect(document.components.securitySchemes.bearer).toMatchObject({
       type: 'http',
       scheme: 'bearer',
       bearerFormat: 'JWT',
     });
-    expect(document.paths['/courses'].get.parameters).toEqual(
+    expect(document.paths['/v1/courses'].get.parameters).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ name: 'page', in: 'query' }),
         expect.objectContaining({ name: 'limit', in: 'query' }),
       ]),
     );
-    expect(document.paths['/courses'].post.security).toEqual([{ bearer: [] }]);
-    expect(document.paths['/courses'].post.responses['401']).toBeDefined();
+    expect(document.paths['/v1/courses'].post.security).toEqual([{ bearer: [] }]);
+    expect(document.paths['/v1/courses'].post.responses['401']).toBeDefined();
     expect(
-      document.paths['/courses/{id}'].patch.responses['403'],
+      document.paths['/v1/courses/{id}'].patch.responses['403'],
     ).toBeDefined();
     expect(
-      document.paths['/courses/{id}'].delete.responses['403'],
+      document.paths['/v1/courses/{id}'].delete.responses['403'],
     ).toBeDefined();
     expect(
-      document.paths['/courses'].post.requestBody.content['application/json']
+      document.paths['/v1/courses'].post.requestBody.content['application/json']
         .schema,
     ).toMatchObject({ $ref: '#/components/schemas/CreateCourseDto' });
     expect(
@@ -89,6 +91,7 @@ describe('OpenAPI setup', () => {
       .compile();
 
     app = module.createNestApplication();
+    app.enableVersioning({ type: VersioningType.URI });
     configureOpenApi(app, 'test');
     await app.init();
 

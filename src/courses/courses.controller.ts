@@ -45,7 +45,7 @@ import {
 type RequestWithUser = Request & { user: AuthenticatedUser };
 
 @ApiTags('courses')
-@Controller('courses')
+@Controller({ path: 'courses', version: '1' })
 export class CoursesController {
   constructor(
     private readonly coursesService: CoursesService,

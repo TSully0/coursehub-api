@@ -1,7 +1,7 @@
 import {Controller, Get} from '@nestjs/common';
 import {WelcomeService} from './welcome.service.js';
 
-@Controller('welcome')
+@Controller({ path: 'welcome', version: '1' })
 export class WelcomeController {
     constructor(private readonly welcomeService: WelcomeService)  {}
 

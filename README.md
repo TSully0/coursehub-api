@@ -69,7 +69,7 @@ La columna de rol tiene como valor predeterminado `student`, y la relación de p
 
 CORS permite que los clientes web autorizados lean respuestas desde el navegador; no es un mecanismo de autorización. JWT y los guards de roles siguen protegiendo las rutas sin importar el origen. Configura `CORS_ORIGINS` con una lista separada por comas de orígenes exactos, sin rutas ni barras finales. En desarrollo el valor predeterminado es `http://localhost:5173`.
 
-La API limita las solicitudes a 20 por minuto por cliente y `POST /auth/login` a cinco por minuto. Al superar el límite, responde `429 Too Many Requests`. 
+La API limita las solicitudes a 20 por minuto por cliente y `POST /v1/auth/login` a cinco por minuto. Al superar el límite, responde `429 Too Many Requests`.
 
 En producción, todo el tráfico debe usar HTTPS. TLS puede terminar en un proxy, balanceador o plataforma de alojamiento de confianza; en desarrollo local se permite `http://localhost`. 
 
@@ -95,7 +95,15 @@ En pull requests también se ejecuta GitHub Dependency Review para evaluar los c
 
 ## Documentación OpenAPI
 
-En desarrollo, Swagger UI está disponible en `/docs` y el documento OpenAPI en `/docs-json`. En otros entornos no se monta la interfaz. La documentación de cursos incluye los DTO y parámetros de consulta, los formatos de respuesta y errores, y los requisitos JWT Bearer en rutas protegidas. Mantén las anotaciones sincronizadas con los DTO, guards y filtro global al cambiar el contrato HTTP.
+La API usa versionado URI: los endpoints versionados de cursos, autenticación, estudiantes y matrículas usan el prefijo `/v1` (por ejemplo, `/v1/courses`). La ruta raíz `/` permanece neutral para comprobaciones de disponibilidad.
+
+En desarrollo, Swagger UI está disponible en `/docs` y el documento OpenAPI en `/docs-json`; sus rutas incluyen el prefijo de versión, como `/v1/courses`. En otros entornos no se monta la interfaz. La documentación de cursos incluye los DTO y parámetros de consulta, los formatos de respuesta y errores, y los requisitos JWT Bearer en rutas protegidas. Mantén las anotaciones sincronizadas con los DTO, guards y filtro global al cambiar el contrato HTTP.
+
+## Colección Postman
+
+Importa [`postman/coursehub-v1.postman_collection.json`](./postman/coursehub-v1.postman_collection.json) y ejecuta la colección en orden contra una instancia local iniciada con `npm run start:dev`. La variable `baseUrl` usa `http://localhost:3000` por defecto. El primer request genera un correo `example.test` y una contraseña aleatorios para practicar registro; el login guarda el JWT en la variable `token`. Los requests siguientes leen, crean y actualizan un curso, y finalmente comprueban que el rol `student` recibe `403` al intentar borrarlo.
+
+Usa una base de datos local desechable: la colección crea una cuenta y un curso de práctica y no los elimina. No guarda credenciales reales ni tokens en el archivo; las variables generadas viven en Postman.
 
 ## Deployment
 

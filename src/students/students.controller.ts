@@ -3,7 +3,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { StudentsService } from './students.service.js';
 import { CreateStudentDto, UpdateStudentDto, FilterStudentDto, ToggleStudentActiveDto } from './dto/student.dto.js';
 
-@Controller('students')
+@Controller({ path: 'students', version: '1' })
 export class StudentsController {
     constructor(private readonly studentsService: StudentsService) {}
 

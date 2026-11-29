@@ -1,4 +1,4 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { INestApplication, ValidationPipe, VersioningType } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { getDataSourceToken } from '@nestjs/typeorm';
 import { Test } from '@nestjs/testing';
@@ -34,7 +34,9 @@ describe('Course HTTP API (e2e)', () => {
   let app: INestApplication;
   let AppModule: typeof import('../src/app.module.js').AppModule;
   let courses: Course[];
+  let users: User[];
   let courseRepository: ReturnType<typeof createCourseRepository>;
+  let userRepository: ReturnType<typeof createUserRepository>;
   beforeAll(async () => {
     ({ AppModule } = await import('../src/app.module.js'));
   }, 30_000);
@@ -48,13 +50,20 @@ describe('Course HTTP API (e2e)', () => {
         createdByUserId: 7,
       } as Course,
     ];
+    users = [];
 
     courseRepository = createCourseRepository(() => courses);
+    userRepository = createUserRepository(() => users);
     const testingModule = await Test.createTestingModule({
       imports: [AppModule],
     })
       .overrideProvider(getDataSourceToken())
-      .useValue(createTestDataSource(() => courseRepository))
+      .useValue(
+        createTestDataSource(
+          () => courseRepository,
+          () => userRepository,
+        ),
+      )
       .compile();
 
     app = testingModule.createNestApplication();
@@ -65,6 +74,7 @@ describe('Course HTTP API (e2e)', () => {
         forbidNonWhitelisted: true,
       }),
     );
+    app.enableVersioning({ type: VersioningType.URI });
     configureCors(app, [testEnvironment.CORS_ORIGINS]);
     await app.init();
   });
@@ -86,8 +96,11 @@ describe('Course HTTP API (e2e)', () => {
   });
 
   it('returns the seeded course list over HTTP', async () => {
+    await request(app.getHttpServer()).get('/courses').expect(404);
+    await request(app.getHttpServer()).get('/').expect(200);
+
     const response = await request(app.getHttpServer())
-      .get('/courses')
+      .get('/v1/courses')
       .expect(200);
 
     expect(response.body.items).toEqual([
@@ -112,7 +125,7 @@ describe('Course HTTP API (e2e)', () => {
     });
 
     const created = await request(app.getHttpServer())
-      .post('/courses')
+      .post('/v1/courses')
       .set('Authorization', `Bearer ${token}`)
       .send({ title: 'Created through HTTP', level: 'intermediate' })
       .expect(201);
@@ -126,7 +139,7 @@ describe('Course HTTP API (e2e)', () => {
     expect(courseRepository.save).toHaveBeenCalledTimes(1);
 
     const listed = await request(app.getHttpServer())
-      .get('/courses')
+      .get('/v1/courses')
       .expect(200);
     expect(listed.body.items).toHaveLength(2);
     expect(listed.body.items[1]).toMatchObject({
@@ -136,9 +149,43 @@ describe('Course HTTP API (e2e)', () => {
     });
   });
 
+  it('registers, logs in, and reads the authenticated profile through v1 routes', async () => {
+    const credentials = {
+      email: 'e2e-auth@example.test',
+      password: 'practice-password-123',
+    };
+
+    await request(app.getHttpServer())
+      .post('/v1/auth/register')
+      .send(credentials)
+      .expect(201)
+      .expect(({ body }) => {
+        expect(body).toMatchObject({
+          email: credentials.email,
+          role: UserRole.STUDENT,
+        });
+      });
+
+    const login = await request(app.getHttpServer())
+      .post('/v1/auth/login')
+      .send(credentials)
+      .expect(200);
+    expect(login.body.accessToken).toEqual(expect.any(String));
+
+    await request(app.getHttpServer())
+      .get('/v1/auth/me')
+      .set('Authorization', `Bearer ${login.body.accessToken}`)
+      .expect(200)
+      .expect({
+        id: 1,
+        email: credentials.email,
+        role: UserRole.STUDENT,
+      });
+  });
+
   it('rejects course creation without a token', async () => {
     await request(app.getHttpServer())
-      .post('/courses')
+      .post('/v1/courses')
       .send({ title: 'Unauthenticated course', level: 'beginner' })
       .expect(401);
 
@@ -154,7 +201,7 @@ describe('Course HTTP API (e2e)', () => {
     });
 
     await request(app.getHttpServer())
-      .delete('/courses/1')
+      .delete('/v1/courses/1')
       .set('Authorization', `Bearer ${token}`)
       .expect(403);
 
@@ -200,12 +247,50 @@ function createCourseRepository(getCourses: () => Course[]) {
   };
 }
 
+function createUserRepository(getUsers: () => User[]) {
+  let queryEmail = '';
+  const queryBuilder = {
+    addSelect: vi.fn(),
+    where: vi.fn(),
+    getOne: vi.fn(),
+  };
+  queryBuilder.addSelect.mockReturnValue(queryBuilder);
+  queryBuilder.where.mockImplementation(
+    (_query: string, parameters: { email: string }) => {
+      queryEmail = parameters.email;
+      return queryBuilder;
+    },
+  );
+  queryBuilder.getOne.mockImplementation(async () => {
+    return getUsers().find((user) => user.email === queryEmail) ?? null;
+  });
+
+  return {
+    findOneBy: vi.fn(async ({ email }: { email: string }) => {
+      return getUsers().find((user) => user.email === email) ?? null;
+    }),
+    create: vi.fn((user: Partial<User>) => ({ ...user }) as User),
+    save: vi.fn(async (user: User) => {
+      const savedUser = {
+        ...user,
+        id: user.id ?? getUsers().length + 1,
+        role: user.role ?? UserRole.STUDENT,
+        createdAt: user.createdAt ?? new Date(),
+      };
+      getUsers().push(savedUser);
+      return savedUser;
+    }),
+    createQueryBuilder: vi.fn(() => queryBuilder),
+  };
+}
+
 function createTestDataSource(
   getCoursesRepository: () => ReturnType<typeof createCourseRepository>,
+  getUsersRepository: () => ReturnType<typeof createUserRepository>,
 ) {
   const repositories = new Map<Function, object>([
     [Course, getCoursesRepository()],
-    [User, {}],
+    [User, getUsersRepository()],
     [Student, {}],
     [Enrollment, {}],
   ]);

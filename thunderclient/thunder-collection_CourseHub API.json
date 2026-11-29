@@ -1,0 +1,506 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "CourseHub API",
+    "collectionId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+    "dateExported": "2026-11-29T01:42:55.061Z",
+    "version": "1.4",
+    "folders": [
+        {
+            "_id": "1e3660bf-3071-4b4c-abca-32980a646f02",
+            "name": "v1",
+            "containerId": "",
+            "created": "2026-11-29T00:55:17.642Z",
+            "sortNum": 10000
+        },
+        {
+            "_id": "3cf2c10a-2d36-4774-b80a-f7c36bd9b220",
+            "name": "welcome",
+            "containerId": "1e3660bf-3071-4b4c-abca-32980a646f02",
+            "created": "2026-11-29T00:55:17.643Z",
+            "sortNum": 20000
+        },
+        {
+            "_id": "75b386b4-4cbe-4d40-b7dc-3c8a7b3d869b",
+            "name": "courses",
+            "containerId": "1e3660bf-3071-4b4c-abca-32980a646f02",
+            "created": "2026-11-29T00:55:17.644Z",
+            "sortNum": 30000
+        },
+        {
+            "_id": "fe9d8795-5a3e-4810-b66b-b8d0d462c372",
+            "name": "{id}",
+            "containerId": "75b386b4-4cbe-4d40-b7dc-3c8a7b3d869b",
+            "created": "2026-11-29T00:55:17.645Z",
+            "sortNum": 40000
+        },
+        {
+            "_id": "3635e792-59e6-43fa-abd5-8a3fbe5c52bc",
+            "name": "auth",
+            "containerId": "1e3660bf-3071-4b4c-abca-32980a646f02",
+            "created": "2026-11-29T00:55:17.646Z",
+            "sortNum": 50000
+        },
+        {
+            "_id": "e52e3c1f-f54e-41c1-8b5d-c6e9e9ff7ad0",
+            "name": "register",
+            "containerId": "3635e792-59e6-43fa-abd5-8a3fbe5c52bc",
+            "created": "2026-11-29T00:55:17.647Z",
+            "sortNum": 60000
+        },
+        {
+            "_id": "3e005ada-cad7-4913-be30-1080737adfbf",
+            "name": "me",
+            "containerId": "3635e792-59e6-43fa-abd5-8a3fbe5c52bc",
+            "created": "2026-11-29T00:55:17.648Z",
+            "sortNum": 70000
+        },
+        {
+            "_id": "a3064f8d-c608-48a6-8210-49a91495fdca",
+            "name": "login",
+            "containerId": "3635e792-59e6-43fa-abd5-8a3fbe5c52bc",
+            "created": "2026-11-29T00:55:17.649Z",
+            "sortNum": 80000
+        },
+        {
+            "_id": "f866d57a-0632-4bc6-8483-ad599741308e",
+            "name": "students",
+            "containerId": "1e3660bf-3071-4b4c-abca-32980a646f02",
+            "created": "2026-11-29T00:55:17.650Z",
+            "sortNum": 90000
+        },
+        {
+            "_id": "0815c923-2d0d-4c63-8656-b10dce89555e",
+            "name": "{id}",
+            "containerId": "f866d57a-0632-4bc6-8483-ad599741308e",
+            "created": "2026-11-29T00:55:17.651Z",
+            "sortNum": 100000
+        },
+        {
+            "_id": "50c7f1d6-3445-4e73-a310-5b96d6f04a1e",
+            "name": "active",
+            "containerId": "0815c923-2d0d-4c63-8656-b10dce89555e",
+            "created": "2026-11-29T00:55:17.652Z",
+            "sortNum": 110000
+        },
+        {
+            "_id": "0f47b7dc-17b7-431a-942a-c1eddbe0a242",
+            "name": "enrollments",
+            "containerId": "1e3660bf-3071-4b4c-abca-32980a646f02",
+            "created": "2026-11-29T00:55:17.653Z",
+            "sortNum": 120000
+        },
+        {
+            "_id": "cb3d0675-0470-4073-aa4c-553e18e5910e",
+            "name": "{id}",
+            "containerId": "0f47b7dc-17b7-431a-942a-c1eddbe0a242",
+            "created": "2026-11-29T00:55:17.654Z",
+            "sortNum": 130000
+        }
+    ],
+    "requests": [
+        {
+            "_id": "09784b06-5da4-4eb4-9752-39b09ac21d28",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "",
+            "name": "AppController_getHello",
+            "url": "{{baseUrl}}/auth/login",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-11-29T00:55:17.642Z",
+            "modified": "2026-11-29T00:55:17.642Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "62f1c09f-1953-4a8a-a0c0-1a69b157b4b2",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "3cf2c10a-2d36-4774-b80a-f7c36bd9b220",
+            "name": "WelcomeController_getWelcome_v1",
+            "url": "/v1/welcome",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-11-29T00:55:17.644Z",
+            "modified": "2026-11-29T00:55:17.644Z",
+            "headers": [],
+            "params": []
+        },
+        {
+            "_id": "93e97c57-0661-46e9-9048-e375990a6b8e",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "75b386b4-4cbe-4d40-b7dc-3c8a7b3d869b",
+            "name": "Listar cursos paginados",
+            "url": "/v1/courses?level=advanced&page=1&limit=10&sortBy=id&order=ASC",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-11-29T00:55:17.645Z",
+            "modified": "2026-11-29T00:55:17.645Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "level",
+                    "isPath": false,
+                    "value": "advanced"
+                },
+                {
+                    "name": "page",
+                    "isPath": false,
+                    "value": "1"
+                },
+                {
+                    "name": "limit",
+                    "isPath": false,
+                    "value": "10"
+                },
+                {
+                    "name": "sortBy",
+                    "isPath": false,
+                    "value": "id"
+                },
+                {
+                    "name": "order",
+                    "isPath": false,
+                    "value": "ASC"
+                }
+            ]
+        },
+        {
+            "_id": "fb6a84c9-edea-41e4-9d45-31cb3ca43466",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "75b386b4-4cbe-4d40-b7dc-3c8a7b3d869b",
+            "name": "Crear un curso como usuario autenticado",
+            "url": "{{baseUrl}}/auth/login",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-11-29T00:55:17.646Z",
+            "modified": "2026-11-29T00:55:17.646Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"title\": \"NestJS avanzado\",",
+                    "  \"level\": \"intermediate\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "2dbc410a-9752-4e91-b6cd-a2d44192d3ec",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "fe9d8795-5a3e-4810-b66b-b8d0d462c372",
+            "name": "Obtener un curso por ID",
+            "url": "/v1/courses/{id}",
+            "method": "GET",
+            "sortNum": 50000,
+            "created": "2026-11-29T00:55:17.647Z",
+            "modified": "2026-11-29T00:55:17.647Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "id",
+                    "isPath": true,
+                    "value": "44"
+                }
+            ]
+        },
+        {
+            "_id": "42c78647-e835-4a70-9879-856a1582ef50",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "fe9d8795-5a3e-4810-b66b-b8d0d462c372",
+            "name": "Actualizar un curso propio o administrado",
+            "url": "/v1/courses/{id}",
+            "method": "PATCH",
+            "sortNum": 60000,
+            "created": "2026-11-29T00:55:17.648Z",
+            "modified": "2026-11-29T00:55:17.648Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "id",
+                    "isPath": true,
+                    "value": "4"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"title\": \"NestJS avanzado\",",
+                    "  \"level\": \"advanced\"",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "d74e2cb5-cd79-4996-96cb-3c748c6d2edb",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "fe9d8795-5a3e-4810-b66b-b8d0d462c372",
+            "name": "Eliminar un curso (solo administradores)",
+            "url": "/v1/courses/{id}",
+            "method": "DELETE",
+            "sortNum": 70000,
+            "created": "2026-11-29T00:55:17.649Z",
+            "modified": "2026-11-29T00:55:17.649Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "id",
+                    "isPath": true,
+                    "value": "14"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "f29c11ca-9cd6-4e1b-a375-5579d3d2d051",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "e52e3c1f-f54e-41c1-8b5d-c6e9e9ff7ad0",
+            "name": "AuthController_register_v1",
+            "url": "/v1/auth/register",
+            "method": "POST",
+            "sortNum": 80000,
+            "created": "2026-11-29T00:55:17.650Z",
+            "modified": "2026-11-29T00:55:17.650Z",
+            "headers": [],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{}"
+                ]
+            }
+        },
+        {
+            "_id": "1740ed98-902c-46ad-a436-8fbe5be61d0e",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "3e005ada-cad7-4913-be30-1080737adfbf",
+            "name": "AuthController_me_v1",
+            "url": "{{baseUrl}}/auth/me",
+            "method": "GET",
+            "sortNum": 90000,
+            "created": "2026-11-29T00:55:17.652Z",
+            "modified": "2026-11-29T00:55:17.652Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "c2dc8554-393c-40a9-8432-c609b269eece",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "a3064f8d-c608-48a6-8210-49a91495fdca",
+            "name": "AuthController_login_v1",
+            "url": "{{baseUrl}}/auth/login",
+            "method": "GET",
+            "sortNum": 100000,
+            "created": "2026-11-29T00:55:17.653Z",
+            "modified": "2026-11-29T00:55:17.653Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{ \"email\": \"estudiante@example.com\", \"password\": \"Password123!\" }\r",
+                    ""
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "63a7e4cb-f9ce-4d76-9aa0-fb54a4e552fb",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "f866d57a-0632-4bc6-8483-ad599741308e",
+            "name": "StudentsController_findAll_v1",
+            "url": "/v1/students",
+            "method": "GET",
+            "sortNum": 110000,
+            "created": "2026-11-29T00:55:17.654Z",
+            "modified": "2026-11-29T00:55:17.654Z",
+            "headers": [],
+            "params": []
+        },
+        {
+            "_id": "91657c6e-1945-467d-a24d-418bb432e5b3",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "f866d57a-0632-4bc6-8483-ad599741308e",
+            "name": "StudentsController_create_v1",
+            "url": "/v1/students",
+            "method": "POST",
+            "sortNum": 120000,
+            "created": "2026-11-29T00:55:17.655Z",
+            "modified": "2026-11-29T00:55:17.655Z",
+            "headers": [],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{}"
+                ]
+            }
+        },
+        {
+            "_id": "aa7fce04-b272-41ce-8b10-ad60480bc337",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "0815c923-2d0d-4c63-8656-b10dce89555e",
+            "name": "StudentsController_findOne_v1",
+            "url": "/v1/students/{id}",
+            "method": "GET",
+            "sortNum": 130000,
+            "created": "2026-11-29T00:55:17.656Z",
+            "modified": "2026-11-29T00:55:17.656Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "id",
+                    "isPath": true,
+                    "value": "97"
+                }
+            ]
+        },
+        {
+            "_id": "26de4750-4bbc-4d19-8c80-c66f7067c50b",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "0815c923-2d0d-4c63-8656-b10dce89555e",
+            "name": "StudentsController_update_v1",
+            "url": "/v1/students/{id}",
+            "method": "PATCH",
+            "sortNum": 140000,
+            "created": "2026-11-29T00:55:17.657Z",
+            "modified": "2026-11-29T00:55:17.657Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "id",
+                    "isPath": true,
+                    "value": "76"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{}"
+                ]
+            }
+        },
+        {
+            "_id": "3b2b43d1-bd3b-480a-a1a4-1b0aaa20299a",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "0815c923-2d0d-4c63-8656-b10dce89555e",
+            "name": "StudentsController_remove_v1",
+            "url": "/v1/students/{id}",
+            "method": "DELETE",
+            "sortNum": 150000,
+            "created": "2026-11-29T00:55:17.658Z",
+            "modified": "2026-11-29T00:55:17.658Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "id",
+                    "isPath": true,
+                    "value": "10"
+                }
+            ]
+        },
+        {
+            "_id": "6be4b8f3-64ca-40f2-a3be-8bdfe4ff5041",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "50c7f1d6-3445-4e73-a310-5b96d6f04a1e",
+            "name": "StudentsController_toggleActive_v1",
+            "url": "/v1/students/{id}/active",
+            "method": "PATCH",
+            "sortNum": 160000,
+            "created": "2026-11-29T00:55:17.659Z",
+            "modified": "2026-11-29T00:55:17.659Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "id",
+                    "isPath": true,
+                    "value": "99"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{}"
+                ]
+            }
+        },
+        {
+            "_id": "14aa0c9f-628c-475e-81c2-0a7c51bf6f5d",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "0f47b7dc-17b7-431a-942a-c1eddbe0a242",
+            "name": "EnrollmentsController_create_v1",
+            "url": "/v1/enrollments",
+            "method": "POST",
+            "sortNum": 170000,
+            "created": "2026-11-29T00:55:17.660Z",
+            "modified": "2026-11-29T00:55:17.660Z",
+            "headers": [],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{}"
+                ]
+            }
+        },
+        {
+            "_id": "9cade80c-85d7-4a78-851d-ebbbe1c76bbb",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "0f47b7dc-17b7-431a-942a-c1eddbe0a242",
+            "name": "EnrollmentsController_findAll_v1",
+            "url": "/v1/enrollments",
+            "method": "GET",
+            "sortNum": 180000,
+            "created": "2026-11-29T00:55:17.661Z",
+            "modified": "2026-11-29T00:55:17.661Z",
+            "headers": [],
+            "params": []
+        },
+        {
+            "_id": "d2009d54-a420-4d81-8acc-9b1b74bac689",
+            "colId": "65089d5d-f75c-4ed0-aa26-7ba34943373f",
+            "containerId": "cb3d0675-0470-4073-aa4c-553e18e5910e",
+            "name": "EnrollmentsController_remove_v1",
+            "url": "/v1/enrollments/{id}",
+            "method": "DELETE",
+            "sortNum": 190000,
+            "created": "2026-11-29T00:55:17.662Z",
+            "modified": "2026-11-29T00:55:17.662Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "id",
+                    "isPath": true,
+                    "value": "76"
+                }
+            ]
+        }
+    ],
+    "settings": {
+        "options": {
+            "baseUrl": "{{baseUrl}}"
+        }
+    },
+    "ref": "GRzGgSdy6ZKW1RgcgnxbvJPcxqruicfDOOmQM0vZ0t46UQgQFN6k96Cbh-uFtJDW5F15M5E1geeSK_CJHK4D8Q"
+}
