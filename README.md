@@ -105,6 +105,30 @@ Importa [`postman/coursehub-v1.postman_collection.json`](./postman/coursehub-v1.
 
 Usa una base de datos local desechable: la colección crea una cuenta y un curso de práctica y no los elimina. No guarda credenciales reales ni tokens en el archivo; las variables generadas viven en Postman.
 
+## Contenedor Docker
+
+Construye la imagen multietapa desde la raíz del repositorio:
+
+```bash
+docker buildx build --load -t coursehub-api:local .
+```
+
+La etapa de compilación produce `dist`; la etapa de ejecución contiene ese directorio y las dependencias de producción. `.dockerignore` excluye dependencias locales, artefactos generados, pruebas y archivos de entorno. La imagen no contiene archivos `.env`: proporciona la configuración al iniciar el contenedor.
+
+Para una práctica local, crea `.env` a partir de `.env.example`, configura `DB_HOST=host.docker.internal` para acceder a PostgreSQL en el equipo anfitrión y usa credenciales y una base de datos desechables. No guardes ese archivo en el repositorio ni uses secretos reales en ejemplos o imágenes. Inicia el contenedor:
+
+```bash
+docker run --rm --name coursehub-api --env-file .env -p 3000:3000 coursehub-api:local
+```
+
+Comprueba la ruta raíz, que no requiere autenticación:
+
+```bash
+curl http://localhost:3000/
+```
+
+La aplicación requiere `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` y `JWT_SECRET` (mínimo 32 caracteres). `CORS_ORIGINS` es obligatorio en producción; `PORT` (predeterminado `3000`), `DB_PORT` (predeterminado `5432`), `NODE_ENV` y `JWT_EXPIRES_IN` también pueden configurarse. En producción, `DB_PASSWORD` no puede estar vacío y la sincronización automática del esquema está desactivada; prepara la base de datos mediante migraciones antes de desplegar.
+
 ## Deployment
 
 When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
