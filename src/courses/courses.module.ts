@@ -9,6 +9,7 @@ import { CoursesService } from './courses.service.js';
 import { COURSE_REPOSITORY } from './ports/course.repository.js';
 import { TypeOrmCourseRepository } from './adapters/typeorm-course.repository.js';
 import { UpdateCourseUseCase } from './use-cases/update-course.use-case.js';
+import { CoursesResolver } from './graphql/courses.resolver.js';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { UpdateCourseUseCase } from './use-cases/update-course.use-case.js';
   controllers: [CoursesController],
   providers: [
     CoursesService,
+    CoursesResolver,
     RolesGuard,
     UpdateCourseUseCase,
     {

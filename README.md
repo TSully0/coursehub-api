@@ -99,6 +99,31 @@ La API usa versionado URI: los endpoints versionados de cursos, autenticación, 
 
 En desarrollo, Swagger UI está disponible en `/docs` y el documento OpenAPI en `/docs-json`; sus rutas incluyen el prefijo de versión, como `/v1/courses`. En otros entornos no se monta la interfaz. La documentación de cursos incluye los DTO y parámetros de consulta, los formatos de respuesta y errores, y los requisitos JWT Bearer en rutas protegidas. Mantén las anotaciones sincronizadas con los DTO, guards y filtro global al cambiar el contrato HTTP.
 
+## GraphQL: consulta de cursos
+
+La API expone `POST /graphql` con una consulta pública para leer un curso existente por ID, reutilizando `CoursesService.findOne`:
+
+```graphql
+query CourseById($id: Int!) {
+  course(id: $id) {
+    id
+    title
+    level
+    createdByUserId
+  }
+}
+```
+
+En PowerShell, envía la consulta con un ID de curso existente:
+
+```powershell
+curl.exe -X POST http://localhost:3000/graphql `
+  -H "Content-Type: application/json" `
+  -d '{"query":"query CourseById($id: Int!) { course(id: $id) { id title level createdByUserId } }","variables":{"id":1}}'
+```
+
+La prueba e2e `returns an existing course through the GraphQL query` ejecuta esa operación contra el servidor NestJS y un repositorio en memoria, sin conectarse a PostgreSQL. Para reproducir la evidencia, ejecuta `npm run test:e2e`; la respuesta contiene el curso sembrado en la prueba y verifica que el resolver llama al servicio existente.
+
 ## Colección Postman
 
 Importa [`postman/coursehub-v1.postman_collection.json`](./postman/coursehub-v1.postman_collection.json) y ejecuta la colección en orden contra una instancia local iniciada con `npm run start:dev`. La variable `baseUrl` usa `http://localhost:3000` por defecto. El primer request genera un correo `example.test` y una contraseña aleatorios para practicar registro; el login guarda el JWT en la variable `token`. Los requests siguientes leen, crean y actualizan un curso, y finalmente comprueban que el rol `student` recibe `403` al intentar borrarlo.

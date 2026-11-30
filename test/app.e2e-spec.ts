@@ -117,6 +117,59 @@ describe('Course HTTP API (e2e)', () => {
     });
   });
 
+  it('returns an existing course through the GraphQL query', async () => {
+    const response = await request(app.getHttpServer())
+      .post('/graphql')
+      .send({
+        query:
+          'query CourseById($id: Int!) { course(id: $id) { id title level createdByUserId } }',
+        variables: { id: 1 },
+      })
+      .expect(200);
+
+    expect(response.body.errors).toBeUndefined();
+    expect(response.body.data.course).toEqual({
+      id: 1,
+      title: 'E2E fixture course',
+      level: 'beginner',
+      createdByUserId: 7,
+    });
+    expect(courseRepository.findOneBy).toHaveBeenCalledWith({ id: 1 });
+  });
+
+  it('returns a GraphQL error when the requested course does not exist', async () => {
+    courseRepository.findOneBy.mockResolvedValueOnce(null);
+
+    const response = await request(app.getHttpServer())
+      .post('/graphql')
+      .send({
+        query: 'query CourseById($id: Int!) { course(id: $id) { id title } }',
+        variables: { id: 999 },
+      })
+      .expect(200);
+
+    expect(response.body.errors[0].message).toBe('Course 999 not found');
+  });
+
+  it('hides unexpected internal errors in GraphQL responses', async () => {
+    courseRepository.findOneBy.mockRejectedValueOnce(
+      new Error('sensitive database details'),
+    );
+
+    const response = await request(app.getHttpServer())
+      .post('/graphql')
+      .send({
+        query: 'query CourseById($id: Int!) { course(id: $id) { id title } }',
+        variables: { id: 1 },
+      })
+      .expect(200);
+
+    expect(response.body.errors[0].message).toBe('Internal server error');
+    expect(JSON.stringify(response.body)).not.toContain(
+      'sensitive database details',
+    );
+  });
+
   it('creates a course for an authenticated teacher and persists it for subsequent reads', async () => {
     const token = app.get(JwtService).sign({
       sub: 7,

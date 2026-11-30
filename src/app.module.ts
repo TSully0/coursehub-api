@@ -8,17 +8,29 @@ import { StudentsModule } from './students/students.module.js';
 import { EnrollmentsModule } from './enrollments/enrollments.module.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ApolloDriver, type ApolloDriverConfig } from '@nestjs/apollo';
+import { GraphQLModule } from '@nestjs/graphql';
+import type { ExpressContextFunctionArgument } from '@as-integrations/express5';
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import Joi from 'joi';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { HttpErrorFilter } from './common/filters/http-error.filter.js';
+import { GraphqlThrottlerGuard } from './common/guards/graphql-throttler.guard.js';
 import { RequestLoggerMiddleware } from './common/middleware/request-logger.middleware.js';
 import { TimingInterceptor } from './common/interceptors/timing.interceptor.js';
 
 @Module({
   imports: [
+    GraphQLModule.forRoot<ApolloDriverConfig>({
+      driver: ApolloDriver,
+      autoSchemaFile: true,
+      context: async ({ req, res }: ExpressContextFunctionArgument) => ({
+        req,
+        res,
+      }),
+    }),
     CoursesModule,
     StudentsModule,
     EnrollmentsModule,
@@ -97,7 +109,7 @@ import { TimingInterceptor } from './common/interceptors/timing.interceptor.js';
     },
     {
       provide: APP_GUARD,
-      useClass: ThrottlerGuard,
+      useClass: GraphqlThrottlerGuard,
     },
   ],
 })
